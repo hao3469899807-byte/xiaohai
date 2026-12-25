@@ -61,14 +61,18 @@ button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #env .tip{position:absolute;left:0;right:0;top:calc(100% + 18px);text-align:center;font-size:13px;letter-spacing:.24em;color:rgba(255,236,214,.62);animation:br 2.6s ease-in-out infinite}
 #letter{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(3,4,10,.5);opacity:0;pointer-events:none;transition:opacity 1.2s}
 #letter.on{opacity:1;pointer-events:auto}
-#paper{width:min(92vw,540px);max-height:82vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:34px 26px 30px;border-radius:14px;background:linear-gradient(180deg,rgba(38,28,40,.94),rgba(20,16,28,.96));border:1px solid rgba(246,220,180,.25);box-shadow:0 0 60px rgba(255,180,130,.18);color:#f3e3cc;font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;font-size:17px;line-height:2.05;letter-spacing:.05em;transform:translateY(40px);transition:transform 1.2s cubic-bezier(.2,.7,.2,1);user-select:text;-webkit-user-select:text}
-#letter.on #paper{transform:none}
-#paper h2{margin:0 0 18px;text-align:center;font-weight:400;font-size:22px;letter-spacing:.32em;color:#f6dcb4}
-#paper p{margin:0 0 .9em;text-indent:2em;opacity:0;transform:translateY(8px);transition:opacity 1.2s,transform 1.2s}
+#paper{position:relative;width:min(92vw,540px);max-height:84vh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:40px 28px 34px 40px;border-radius:4px;background:repeating-linear-gradient(180deg,transparent 0 33px,rgba(150,110,80,.16) 33px 34px) ,radial-gradient(ellipse at 20% 0%,#fffaf0,#f6ead6 55%,#ecdcc2);background-attachment:local;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(120,80,50,.15),inset 0 0 60px rgba(160,110,70,.18);color:#3b2a22;font-family:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;font-size:17px;line-height:34px;letter-spacing:.04em;transform:translateY(40px) rotate(-.6deg);transition:transform 1.2s cubic-bezier(.2,.7,.2,1);user-select:text;-webkit-user-select:text}
+#paper::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:1px;background:rgba(200,90,90,.35)}
+#letter.on #paper{transform:rotate(-.6deg)}
+#paper h2{margin:0 0 6px;text-align:center;font-weight:400;font-size:24px;letter-spacing:.4em;padding-left:.4em;color:#8a3b33}
+#paper .date{text-align:center;font-size:12px;letter-spacing:.3em;color:#9c7b63;margin:0 0 20px}
+#paper p{margin:0 0 .5em;text-indent:2em;opacity:0;transform:translateY(8px);transition:opacity 1.2s,transform 1.2s}
 #paper p.on{opacity:1;transform:none}
-#paper p.greet{text-indent:0}
-#paper p.sign{text-align:right;text-indent:0;color:#f6dcb4;margin-top:1.4em}
+#paper p.greet{text-indent:0;color:#5a3a2c}
+#paper p.sign{text-align:right;text-indent:0;margin-top:1.2em;font-family:"Snell Roundhand","Segoe Script","Brush Script MT","Apple Chancery",cursive;font-size:30px;line-height:1.4;color:#7a2e2a;letter-spacing:.02em}
 #paper .done{display:flex;justify-content:center;margin-top:22px}
+#paper .done button{background:#8a3b33;color:#fbeee0;box-shadow:0 6px 18px rgba(120,40,30,.3)}
+.lphoto{border-color:#fffdf8!important;box-shadow:0 10px 24px rgba(80,50,30,.35)!important}
 @media (prefers-reduced-motion:reduce){#sub span,#paper p{transition:opacity .6s}#hint.on,#cover b,#env .tip{animation:none}#c{transition:none}}
 </style>
 </head>
@@ -92,7 +96,7 @@ const PHOTOS = {"sunset": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
 /* ================= 想改文字，只要改这一段 ================= */
 const NAME = '小孩';                                  // 对她的称呼
 const LETTER = {
-  title: '写给小孩的信',
+  title: '给你的一封信',
   greeting: '小孩：',
   paragraphs: [
     '有些话在心里放了很久，今天想认真地说给你听。我想，我们大概不能再像从前那样聊下去了。你总让我患得患失，时而靠近，时而疏远，我始终猜不透你的心意。',
@@ -102,7 +106,7 @@ const LETTER = {
     '所以这一次，我把你拉黑了。不是不在乎，而是怕自己一看到你的消息，又会忍不住回复。如果是早两年，或者晚两年，也许一切都可以，偏偏是这两年，不行。',
     '就到这里吧。谢谢你，出现过。'
   ],
-  sign: '—— 一个认真喜欢你的人'
+  sign: '—— Eric'
 };
 const LINES = {
   open: NAME + '，有句话，想了很久才敢对你说',
@@ -714,7 +718,7 @@ function openLetter() {
   const lp = document.createElement('div'); lp.className = 'lphoto';
   const li = document.createElement('img'); li.src = PHOTOS.her; li.alt = ''; lp.appendChild(li); paperEl.appendChild(lp);
   later(1500, () => lp.classList.add('dev'));
-  add('h2', '', LETTER.title);
+  add('h2', '', LETTER.title); add('div', 'date', '二〇二六年 · 冬');
   const ps = [...(LETTER.greeting ? [add('p', 'greet', LETTER.greeting)] : []), ...LETTER.paragraphs.map(t => add('p', '', t)), add('p', 'sign', LETTER.sign)];
   const done = document.createElement('div'); done.className = 'done';
   const b = document.createElement('button'); b.type = 'button'; b.textContent = '读完了'; done.appendChild(b); paperEl.appendChild(done);
