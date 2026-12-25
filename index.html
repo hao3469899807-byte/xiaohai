@@ -92,17 +92,17 @@ const PHOTOS = {"sunset": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2w
 /* ================= 想改文字，只要改这一段 ================= */
 const NAME = '小孩';                                  // 对她的称呼
 const LETTER = {
-  title: '写给小孩的信',
-  greeting: '小孩：',
+  title: '她的回信',
+  greeting: '',
   paragraphs: [
-    '有些话当面说会紧张，所以想写下来，慢慢说给你听。',
-    '我们是在抖音上互关认识的。一开始只是很普通的一次互关，我也没想过，后来会这么在意。',
-    '可是慢慢地，我开始期待你的消息。手机一响，会先想是不是你；看到好看的、好玩的东西，第一个想分享的人也是你。',
-    '我说不清是从哪一天开始的，等我发现的时候，已经很想认真地对你好了。',
-    '我不想给你任何压力。你可以慢慢想，也可以直接告诉我你的想法。不管答案是什么，我都会尊重你，也会好好珍惜认识你这件事。',
-    '只是想让你知道，有一个人，是真的很喜欢你。'
+    '有些话，我想认真地告诉你。我们真的不能再这样聊下去了。你总让我患得患失，时冷时热，我分不清你的心意。',
+    '其实我开始对你感兴趣，是因为你帮我做视频，后来又常常陪我聊天。说实话，无论是你的学校，还是你的言行举止，你都不是我的理想型。可我还是对你有了感觉，大概是因为和你说话的时候，我真的开始想谈恋爱了。',
+    '只是现在的我，不允许自己谈恋爱。之前我一次次单删你，却从没给过你理由。这一次，我给你一个明确的答案：我喜欢上你了。',
+    '可我也感觉得到，你是一个很多情的人，只是我一直没有说破。我跟你说过，真诚的人很快就能看清一个人。我一开始就看出来了，而你还是这样。',
+    '所以这次，我把你拉黑了。如果不删掉你，我还是会忍不住回复你。如果早两年，或者晚两年，也许都可以，偏偏是这两年不行。',
+    '就这样吧。'
   ],
-  sign: '—— 一个认真喜欢你的人'
+  sign: '—— ' + NAME
 };
 const LINES = {
   open: NAME + '，有句话，想了很久才敢对你说',
@@ -715,7 +715,7 @@ function openLetter() {
   const li = document.createElement('img'); li.src = PHOTOS.her; li.alt = ''; lp.appendChild(li); paperEl.appendChild(lp);
   later(1500, () => lp.classList.add('dev'));
   add('h2', '', LETTER.title);
-  const ps = [add('p', 'greet', LETTER.greeting), ...LETTER.paragraphs.map(t => add('p', '', t)), add('p', 'sign', LETTER.sign)];
+  const ps = [...(LETTER.greeting ? [add('p', 'greet', LETTER.greeting)] : []), ...LETTER.paragraphs.map(t => add('p', '', t)), add('p', 'sign', LETTER.sign)];
   const done = document.createElement('div'); done.className = 'done';
   const b = document.createElement('button'); b.type = 'button'; b.textContent = '读完了'; done.appendChild(b); paperEl.appendChild(done);
   b.addEventListener('click', closeLetter);
